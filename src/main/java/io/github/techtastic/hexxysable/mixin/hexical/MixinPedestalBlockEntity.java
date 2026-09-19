@@ -16,30 +16,24 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** Keeps Hexical's pedestal display entity in the Sable plot after addFreshEntity may kick it out. */
 @Pseudo
-@Mixin(targets = "miyucomics.hexical.features.pedestal.PedestalBlockEntity", remap = false)
+@Mixin(targets = "miyucomics.hexical.feature.pedestal.PedestalBlockEntity", remap = false)
 public abstract class MixinPedestalBlockEntity {
-    @Shadow(remap = false)
-    private ItemEntity heldEntity;
-
     @Shadow(remap = false)
     public abstract Vec3 getItemPosition();
 
     @Shadow(remap = false)
     public abstract Vec3i getNormalVector();
 
-    @Inject(method = "configureItemEntity", at = @At("TAIL"), remap = false)
-    private void hexxysable$restoreAfterConfigure(CallbackInfo ci) {
-        hexxysable$restorePlotPosition();
+    @Inject(method = "renewPermanence(Lnet/minecraft/world/entity/item/ItemEntity;)V", at = @At("TAIL"), remap = false)
+    private void hexxysable$restoreAfterRenew(ItemEntity entity, CallbackInfo ci) {
+        // The extension receiver is authoritative: on spawn, Hexical assigns
+        // heldEntity only after calling renewPermanence on the new entity.
+        hexxysable$restorePlotPosition(entity);
     }
 
-    @Inject(method = "updateItemEntity", at = @At("TAIL"), remap = false)
-    private void hexxysable$restoreAfterUpdate(CallbackInfo ci) {
-        hexxysable$restorePlotPosition();
-    }
-
-    private void hexxysable$restorePlotPosition() {
+    private void hexxysable$restorePlotPosition(ItemEntity entity) {
         BlockEntity self = (BlockEntity) (Object) this;
-        if (!(self.getLevel() instanceof ServerLevel level) || heldEntity == null) {
+        if (!(self.getLevel() instanceof ServerLevel level) || entity == null) {
             return;
         }
         if (SableShipAccess.INSTANCE.containing(level, self.getBlockPos()) == null) {
@@ -48,7 +42,7 @@ public abstract class MixinPedestalBlockEntity {
 
         Vec3 displayPosition = getItemPosition();
         Vec3 entityPosition = displayPosition.subtract(Vec3.atLowerCornerOf(getNormalVector()).scale(0.1));
-        heldEntity.setPos(entityPosition);
-        heldEntity.setBoundingBox(new AABB(displayPosition, displayPosition).inflate(0.25));
+        entity.setPos(entityPosition);
+        entity.setBoundingBox(new AABB(displayPosition, displayPosition).inflate(0.25));
     }
 }

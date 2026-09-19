@@ -5,7 +5,7 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.phys.Vec3
 
 object HexicalInterop {
-    private const val MESH_CLASS = "miyucomics.hexical.features.specklikes.mesh.MeshEntity"
+    private const val MESH_CLASS = "miyucomics.hexical.feature.specklike.mesh.MeshEntity"
 
     /** Reflection keeps Hexical optional and isolates its implementation types. */
     fun meshPoints(iota: EntityIota, level: ServerLevel): List<Vec3>? {

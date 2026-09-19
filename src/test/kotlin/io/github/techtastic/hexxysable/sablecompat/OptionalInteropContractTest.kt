@@ -76,6 +76,27 @@ class OptionalInteropContractTest {
         assertTrue(block.contains("type=\"optional\""), "Hexal dependency must remain optional")
     }
 
+    @Test
+    fun `Hexical pedestal mixin uses current entity receiver seam`() {
+        val mixin = requiredText("src/main/java/io/github/techtastic/hexxysable/mixin/hexical/MixinPedestalBlockEntity.java")
+        assertTrue(mixin.contains("miyucomics.hexical.feature.pedestal.PedestalBlockEntity"))
+        assertTrue(mixin.contains("renewPermanence(Lnet/minecraft/world/entity/item/ItemEntity;)V"))
+        assertTrue(mixin.contains("restoreAfterRenew(ItemEntity entity, CallbackInfo ci)"))
+        assertTrue(!mixin.contains("configureItemEntity"))
+        assertTrue(!mixin.contains("updateItemEntity"))
+        assertTrue(!mixin.contains("private ItemEntity heldEntity"))
+    }
+
+    @Test
+    fun `Hexical sentinel and mesh use current upstream packages`() {
+        val mixin = requiredText("src/main/java/io/github/techtastic/hexxysable/mixin/hexical/MixinLesserSentinelRenderer.java")
+        assertTrue(mixin.contains("miyucomics.hexical.feature.lesser_sentinel.LesserSentinelRenderer"))
+        val interop = requiredText("src/main/kotlin/io/github/techtastic/hexxysable/interop/HexicalInterop.kt")
+        assertTrue(interop.contains("miyucomics.hexical.feature.specklike.mesh.MeshEntity"))
+        assertTrue(interop.contains("getShape"))
+        assertTrue(interop.contains("getVec3"))
+    }
+
     private fun requiredText(relative: String): String {
         val path = root.resolve(relative)
         assertTrue(Files.isRegularFile(path), "$relative must exist")

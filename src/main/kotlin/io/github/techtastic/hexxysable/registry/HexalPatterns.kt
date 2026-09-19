@@ -14,14 +14,14 @@ object HexalPatterns {
         registrar(
             HexxySable.id("embark"),
             ActionRegistryEntry(
-                HexPattern.fromAngles("wdewwedwawwdewdwewd", HexDir.EAST),
+                HexPattern.fromAngleString("wdewwedwawwdewdwewd", HexDir.EAST),
                 OpShipyardWisp(true),
             ),
         )
         registrar(
             HexxySable.id("disembark"),
             ActionRegistryEntry(
-                HexPattern.fromAngles("wdewwedwawwqawqwawq", HexDir.EAST),
+                HexPattern.fromAngleString("wdewwedwawwqawqwawq", HexDir.EAST),
                 OpShipyardWisp(false),
             ),
         )

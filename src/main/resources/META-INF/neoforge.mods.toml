@@ -38,7 +38,7 @@ side="BOTH"
 [[dependencies.hexxysable]]
 modId="hexcasting"
 type="required"
-versionRange="[0.12.0-devel-pre-39,)"
+versionRange="[0.12.0-devel-pre-53]"
 ordering="AFTER"
 side="BOTH"
 

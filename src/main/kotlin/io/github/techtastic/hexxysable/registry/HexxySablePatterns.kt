@@ -56,6 +56,6 @@ object HexxySablePatterns {
     private fun definition(path: String, signature: String, direction: HexDir, action: Action): Definition =
         Definition(
             HexxySable.id(path),
-            ActionRegistryEntry(HexPattern.fromAngles(signature, direction), action),
+            ActionRegistryEntry(HexPattern.fromAngleString(signature, direction), action),
         )
 }

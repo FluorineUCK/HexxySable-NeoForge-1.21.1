@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /** Projects Hexical's world-space sentinel marker through Sable's render pose. */
 @Pseudo
-@Mixin(targets = "miyucomics.hexical.features.lesser_sentinels.LesserSentinelRenderer", remap = false)
+@Mixin(targets = "miyucomics.hexical.feature.lesser_sentinel.LesserSentinelRenderer", remap = false)
 public abstract class MixinLesserSentinelRenderer {
     @WrapOperation(
         method = "onRenderLevel",
