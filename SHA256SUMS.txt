@@ -1,0 +1,2 @@
+d52874b8f966d8f9a18bc2cafa2bf5a430e776a82f9e368ed812169294ff0b91  hexxysable-neoforge-2.0.2+1.21.1-neoforge-pre68.jar
+2efd7ba31aa143f4c78183cb6aadfc3e826fc3c1ef30143f7db0c85c25e2364a  hexxysable-neoforge-2.0.2+1.21.1-neoforge-pre68-source.zip
